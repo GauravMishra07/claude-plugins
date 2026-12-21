@@ -1,5 +1,5 @@
 {
   "name": "kit",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Personal toolkit: save lessons to CLAUDE.md, trim unused plugins/MCPs per project, find and vet new tools."
 }
