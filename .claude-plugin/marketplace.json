@@ -1,0 +1,11 @@
+{
+  "name": "gaurav-plugins",
+  "owner": { "name": "gaurav-plugins" },
+  "plugins": [
+    {
+      "name": "kit",
+      "source": "./plugins/kit",
+      "description": "Personal toolkit: save lessons to CLAUDE.md, trim unused plugins/MCPs per project, find and vet new tools."
+    }
+  ]
+}
