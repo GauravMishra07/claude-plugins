@@ -46,4 +46,4 @@ Only if the project has a formatter (Prettier, Ruff, Black, gofmt...): add a `Po
 
 ## 8. Report
 
-One short list of what was set up and the commands to run. Suggest `/kit:trim` to switch off plugins this project doesn't need.
+One short list of what was set up and the commands to run. Then run the `kit:trim` skill in auto mode, so this project only loads the tools it needs.

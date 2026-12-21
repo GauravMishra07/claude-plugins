@@ -1,6 +1,6 @@
 ---
 name: find-tools
-description: When the installed plugins, skills and MCP servers can't do a task well, search for the best free plugin, skill or MCP server, vet it for safety, and install it for this project once the user approves. Use when the user types /kit:find-tools, asks "is there a plugin / MCP / skill for X", or a task needs a capability nothing installed has (a service's API, browser testing, a file format).
+description: When no active plugin, skill or MCP server can do a task well - first switch back on an installed one that was turned off, else search for the best free one, vet it, and install it for this project once the user approves. Use when the user types /kit:find-tools, asks "is there a plugin / MCP / skill for X", or a task needs a capability you don't have (a service's API, browser testing, a file format).
 argument-hint: "[what you need, e.g. 'test the UI in a real browser']"
 ---
 
@@ -8,9 +8,13 @@ argument-hint: "[what you need, e.g. 'test the UI in a real browser']"
 
 A plugin or MCP server runs with your permissions and can read your files, environment and keys. So: search widely, vet hard, and install only after the user says yes.
 
-## 1. Name the gap
+## 1. Name the gap, then check what is already installed
 
-Write one line: what the task needs that is missing. First check what is installed (`claude plugin list --json`, the available skills, `claude mcp list`). If something installed covers the need, use it and stop.
+Write one line: what the task needs that is missing. Then, before searching anywhere:
+
+1. **Switched-off plugins.** `claude plugin list --json` also lists installed plugins with `enabled: false`, e.g. ones `kit:trim` turned off for this project. A switched-off plugin's skills are invisible to you, so check its `description`, or `claude plugin details <id>`. If one covers the need, switch it back on for this project with `claude plugin enable <id> --scope local` and tell the user. It was installed and vetted before, so skip steps 2-4. Plugins load when a session starts, so ask the user to restart Claude Code, then continue the task.
+2. **Switched-off MCP servers.** `claude mcp list` shows every configured server. If the user switched the right one off in `/mcp`, ask them to switch it back on there. If `disableClaudeAiConnectors` in `.claude/settings.local.json` hides a connector you need, remove that line (with the user's OK).
+3. **Active tools.** If an active skill or MCP server covers the need, use it and stop.
 
 ## 2. Search, most trusted source first
 
